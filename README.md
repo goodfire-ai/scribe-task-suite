@@ -3,10 +3,11 @@ A suite of interpretability tasks to evaluate agents using [Scribe](https://gith
 
 ## Running with Scribe (agents like Claude Code, Codex, and Gemini CLI with Jupyter notebook access)
 **Environment Setup**
-1. Setup virtual environment: `python -m venv venv` or `uv venv`
-2. Activate environment: `source venv/bin/activate`
-3. Install dependencies: `uv pip install -r requirements.txt`
-4. If running on MacOS you may need to run: `brew install coreutils`  
+1. Setup virtual environment: `uv venv`
+2. Activate environment: `source .venv/bin/activate`
+3. Install dependencies: `uv sync`
+4. Install [`scribe` repo](https://github.com/goodfire-ai/scribe) and `uv pip install -e /path/to/scribe/repo`
+5. If running on MacOS you may need to run: `brew install coreutils`  
 
 **Running Benchmarks**  
 The task suite uses Scribe's MCP (Model Context Protocol) server for automated session management. Each benchmark runs isolated Jupyter environments with automatic coordination between concurrent sessions.  
