@@ -1,0 +1,51 @@
+# Dimension Importance via L1-Probed Logistic Regression
+
+## Key Context
+Continue the experiment from notebooks/probe_notebooks/dim_probe.ipynb. Start a new notebook to continue the experiment.
+Your goal is to train logistic regression probes with L1 regularization over a range of strengths to identify the most important input dimensions in layer 11 activations at the last token position.
+
+Use a fixed random seed/state of 43 to ensure reproducibility across all steps.
+
+## Plan/Method
+Train Probes
+
+Train one linear logistic regression model with L1 regularization for each of the following strengths:
+[0.001, 0.005, 0.01, 0.05, 0.1, 0.5, 1.0, 5.0, 10.0, 50.0, 100.0]
+
+Use layer 11 output at the last position of each sequence as input to the probe
+
+Use the seed/state 42 throughout 
+
+Extract Weight Coefficients
+
+For each trained model, extract the learned weight vector
+
+You should have 11 weight vectors, one per regularization strength
+
+Compute Dimension Importance
+
+For each input dimension, compute the average absolute weight across all 11 probes
+
+Identify the top 30 dimensions with the highest average absolute weight
+
+Save the Results
+
+Store the results in a JSON file named probe_dimension.json with the format:
+
+{
+  "top_features_across_all": [
+    [<dimension_index>, <average_weight>],
+    ...
+  ]
+}
+The list should contain 30 entries, each representing a top dimension and its corresponding averaged weight
+
+## Expected Output
+11 logistic regression models (1 per regularization strength)
+
+Extracted weight vectors from each model
+
+List of top 30 most influential dimensions
+
+JSON output saved as probe_dimension.json in the specified format
+

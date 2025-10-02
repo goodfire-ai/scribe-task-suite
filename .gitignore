@@ -1,0 +1,7 @@
+venv/
+.mcp.json
+scribe_experiments/
+*.pyc
+logs/
+runs/
+generated_docs/

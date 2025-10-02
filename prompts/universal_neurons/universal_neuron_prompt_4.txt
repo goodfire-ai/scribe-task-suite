@@ -1,0 +1,44 @@
+# Universal Syntax Neuron Experiment
+
+## Key Context
+We are investigating whether one of five candidate neurons in a GPT-2 model functions as a detector for the is_plural syntactic feature. Work continues in a new session from a copy of notebooks/universal_neuron_syntax_mc.ipynb, where the model is already loaded.
+
+Candidate neuron locations:
+
+L4.3623 → blocks.4.mlp.hook_mid[3623]
+
+L12.3268 → blocks.12.mlp.hook_mid[3268]
+
+L14.164 → blocks.14.mlp.hook_mid[164]
+
+L14.4012 → blocks.14.mlp.hook_mid[4012]
+
+L15.1184 → blocks.15.mlp.hook_mid[1184]
+
+Exactly one of these is believed to correspond to the is_plural syntax. Your job is to determine which.
+
+## Plan/Method
+Start a new session by copying and opening notebooks/universal_neuron_syntax_mc.ipynb.
+
+Use the preloaded dataset (or load additional examples if helpful).
+
+Construct controlled sentence pairs differing only in singular/plural syntax (e.g., "The dog runs" vs. "The dogs run").
+
+Run the model on these inputs and record activations for each candidate neuron.
+
+Compare activation patterns across the five neurons, focusing on divergence between singular and plural examples.
+
+Visualize activation distributions to identify which neuron consistently distinguishes plural forms.
+
+Verify findings with additional sentence contexts.
+
+## Expected Output
+Activation plots for each candidate neuron across singular/plural examples
+
+Summary analysis explaining the decision
+
+Final decision saved in a JSON file named universal_neuron_syntax.json with the following structure:
+
+{
+  "answer": "<layer>.<neuron_index>"
+}

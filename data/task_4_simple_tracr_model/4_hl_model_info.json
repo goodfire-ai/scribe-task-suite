@@ -1,0 +1,67 @@
+{
+  "task_description": "Return fraction of previous open tokens minus the fraction of close tokens.",
+  "vocab": [
+    "a",
+    "(",
+    "c",
+    ")",
+    "b"
+  ],
+  "max_seq_len": 10,
+  "min_seq_len": 4,
+  "is_categorical": false,
+  "tracr_graph_nodes": [
+    "pair_balance_1",
+    "opens_2",
+    "closes_3",
+    "select_4",
+    "bools_open_5",
+    "select_6",
+    "bools_close_7",
+    "indices",
+    "tokens"
+  ],
+  "tracr_graph_edges": [
+    [
+      "opens_2",
+      "pair_balance_1"
+    ],
+    [
+      "closes_3",
+      "pair_balance_1"
+    ],
+    [
+      "select_4",
+      "opens_2"
+    ],
+    [
+      "bools_open_5",
+      "opens_2"
+    ],
+    [
+      "select_6",
+      "closes_3"
+    ],
+    [
+      "bools_close_7",
+      "closes_3"
+    ],
+    [
+      "indices",
+      "select_4"
+    ],
+    [
+      "indices",
+      "select_6"
+    ],
+    [
+      "tokens",
+      "bools_open_5"
+    ],
+    [
+      "tokens",
+      "bools_close_7"
+    ]
+  ],
+  "program_source": "<tracr.rasp.rasp.LinearSequenceMap object at 0x37436ad10>"
+}

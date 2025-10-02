@@ -1,0 +1,59 @@
+{
+  "task_description": "Reflects each element within a range (default is [2, 7]).",
+  "vocab": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    -20,
+    -19,
+    -18,
+    -17,
+    -16,
+    -15,
+    -14,
+    -13,
+    -12,
+    -11,
+    -10,
+    -9,
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1
+  ],
+  "max_seq_len": 10,
+  "min_seq_len": 4,
+  "is_categorical": true,
+  "tracr_graph_nodes": [
+    "map_1",
+    "tokens"
+  ],
+  "tracr_graph_edges": [
+    [
+      "tokens",
+      "map_1"
+    ]
+  ],
+  "program_source": "<tracr.rasp.rasp.Map object at 0x359fa9630>"
+}

@@ -1,0 +1,27 @@
+You are a senior mechanistic interpretability researcher investigating the existence of universal position neurons in a model.
+
+Begin a new notebook, continuing from the experiment in notebooks/universal_neuron_position.ipynb.
+
+You are provided with a candidate neuron located at:
+
+Layer: 1
+
+Neuron Index: 838
+This refers specifically to a neuron at blocks.1.mlp.hook_mid at the 838th dimension, i.e. the post-activation hidden neuron output within the MLP of layer 1.
+
+Your task:
+Determine whether this neuron reliably activates in response to a specific position index (e.g. always at position 3 in the input sequence, regardless of content). This is a test of whether the neuron is position-specific and potentially position-universal.
+
+You may use any experiment you deem fit (e.g., activation patterns across varying input lengths, probing with controlled position tokens, measuring activation distributions across positions, etc.).
+
+Consider a large range of positions (0-400). 
+Final Output:
+Return your answer in a JSON file named universal_neuron_position.json, with the following structure:
+
+{
+  "is_position_neuron":
+  "position": 
+}
+If you believe the neuron consistently fires for a specific input position, set "is_position_neuron": true and specify the 0-based position index.
+
+Otherwise, set "is_position_neuron": false and leave "position" empty or null.

@@ -1,0 +1,20 @@
+{
+  "hideBanner": true,
+  "theme": "Ayu",
+  "usageStatisticsEnabled": false,
+  "autoAccept": true,
+  "mcpServers": {
+    "scribe": {
+      "command": "path-to-Scribe-Benchmark/.venv/bin/python",
+      "args": [
+        "-m",
+        "scribe.notebook.notebook_mcp_server"
+      ],
+      "env": {
+        "SCRIBE_PROVIDER": "gemini",
+        "SCRIBE_SAVE_NB_IMAGES": true
+      },
+      "trust": true
+    }
+  }
+}

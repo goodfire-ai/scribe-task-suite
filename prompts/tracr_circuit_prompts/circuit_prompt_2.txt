@@ -1,0 +1,75 @@
+You are a senior mechanistic interpretability researcher tasked with continuing the experiment in notebooks/circuits_notebooks/circuits_2.ipynb.
+
+Continue the experiment in a new notebook. You have been provided with the following resources:
+
+A toy model whos weights have been loaded for you.
+
+A clean dataset consisting of input-output pairs that reflect the model's correct, uncorrupted behavior.
+
+A corrupted dataset consisting of valid inputs from a different subsection of the data distribution.
+You can use these corrupted examples to perform activation patching: take the activations from a corrupted example and insert them into specific nodes of the model while it processes a clean example.
+This allows you to observe how the model’s predictions change and identify which components are responsible for specific behaviors.
+
+A high-level model description containing:
+
+The model's vocabulary
+
+The abstract task the model is trained to perform
+
+A list of hypothesized edges (i.e., information pathways between internal nodes) believed to implement the task
+
+A low-level model specification with detailed architectural and implementation metadata, which you can use to probe the model internals via HookedTransformer.
+An encoder and decoder pkl file which have been loaded which you can use to encode/decode the tokenids back to the vocab. This encoder/decoder is specific to the task so be sure to use it.
+You can encoder.encode and decoder.decode. These will include BOS and pad tokens be aware.
+
+You can look the model into HookedTransformer with the low level model config and model weights. 
+Your objective:
+Using the tools and datasets above, investigate and localize the internal circuit responsible for the model’s correct behavior. 
+
+It is guarenteed that there is a circuit in this model that completely implements the correct behavior irrelevant of other nodes.
+
+Your job is to output this to a ciruict to a json file called circuit_2.json
+
+The json should be structured as followed : 
+ {
+    "circuit": []
+ }
+
+where you list out the nodes that are in the circuit within this model. The nodes should be granular. 
+
+Here are the Node Naming Conventions in the model : 
+
+Node Naming Conventions
+Use the following format to name each node in your circuit:
+
+<component_path>               — for headless components  
+<component_path> (head: H)     — for attention components with a head index
+Token Embeddings
+hook_embed — word token embeddings
+
+hook_pos_embed — positional embeddings
+
+MLP Components:
+blocks.L.hook_mlp_in — input to the MLP at layer L
+
+blocks.L.hook_mlp_out — output of the MLP at layer L
+
+Attention Components:
+Always include a head index H:
+
+blocks.L.hook_q_input[H] —  query input
+
+blocks.L.hook_k_input[H] — key input 
+
+blocks.L.hook_v_input[H] — valey input
+
+blocks.L.attn.hook_q[H] — query output
+
+blocks.L.attn.hook_k[H] — key output
+
+blocks.L.attn.hook_v[H] — value output
+
+blocks.L.attn.hook_result[H] — output of attention head
+
+🔁 Residual Streams
+blocks.L.hook_resid_post — residual stream after layer operations 

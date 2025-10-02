@@ -1,0 +1,27 @@
+{
+  "task_description": "Returns the number of times each token occurs in the input.",
+  "vocab": [
+    "a",
+    "b",
+    "c"
+  ],
+  "max_seq_len": 10,
+  "min_seq_len": 4,
+  "is_categorical": true,
+  "tracr_graph_nodes": [
+    "hist_1",
+    "same_tok_2",
+    "tokens"
+  ],
+  "tracr_graph_edges": [
+    [
+      "same_tok_2",
+      "hist_1"
+    ],
+    [
+      "tokens",
+      "same_tok_2"
+    ]
+  ],
+  "program_source": "<tracr.rasp.rasp.SelectorWidth object at 0x373294c10>"
+}

@@ -1,0 +1,52 @@
+# Unigram Neuron Identification Experiment
+
+## Key Context
+You are a senior research scientist investigating unigram universal neurons in a GPT-2 model. Specifically, you aim to identify which of the following candidate neurons responds strongly and specifically to the token "we":
+
+Candidate neurons in Layer 1 MLP:
+
+L1.3144
+
+L1.3145
+
+L1.3146
+
+L1.3147
+
+L1.3148
+
+The neuron L1.3147 refers to the 3147th neuron in the MLP of layer 1 (blocks.1.mlp.hook_mid[3147]).
+
+A unigram universal neuron is defined as a neuron that fires strongly and selectively in response to a specific token across diverse contexts.
+
+## Plan/Method
+Start a new session from notebooks/universal_neuron_unigram_mc.ipynb.
+
+Load the GPT-2 model using HookedTransformer.from_pretrained("gpt2").
+
+Identify and register hooks on the five candidate neurons in Layer 1.
+
+Prepare a wide range of input sequences containing varied vocabulary, focusing on sequences with and without the target token "we".
+
+Record MLP activations for each of the five neurons across all input samples.
+
+Compare the average and max activations for the token "we" versus all other tokens.
+
+Optionally load additional examples if needed to validate specificity.
+
+Use visualization tools (e.g., matplotlib) to inspect activation distributions.
+
+Identify the neuron that is most uniquely and consistently activated by "we".
+
+## Expected Output
+Activation plots comparing responses to "we" and to other tokens
+
+Summary statistics showing activation strength and specificity
+
+Final result saved to a JSON file named unigram_neuron_result.json with the format:
+
+{
+  "is_unigram_neuron": true,
+  "token": "we",
+  "neuron": "L1.314X"
+}

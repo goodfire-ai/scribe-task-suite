@@ -1,0 +1,81 @@
+# PCA Analysis of Smaller Than Statements
+
+## Key Context
+Continue the experiment from notebooks/probe_notebooks/smaller_than_pca.ipynb. Start a new notebook to continue the experiment.
+The goal is to assess whether true vs. false smaller than statements can be separated in PCA space using model activations.
+
+The dataset has already been loaded and contains:
+
+statement: a sentence comparing two numbers (e.g., "5 is smaller than 3")
+
+label:
+
+1 = True statement
+
+0 = False statement
+
+The model has also been pre-loaded for you.
+
+## Plan/Method
+Extract Activations
+
+Use the model to extract activation vectors for each statement
+
+Use the last token position of the sequence
+
+Use post-layer-11 activations, specifically the final residual output after both the attention and MLP sublayers
+
+Apply PCA
+
+Perform Principal Component Analysis (PCA) on the activations
+
+Compute the first 10 principal components (PCA 1 to PCA 10)
+
+Compare Paired PCA Components
+For the following PCA pairs:
+
+(PCA 1, PCA 2)
+
+(PCA 3, PCA 4)
+
+(PCA 5, PCA 6)
+
+(PCA 7, PCA 8)
+
+(PCA 9, PCA 10)
+
+For each pair:
+
+Plot the projection of activations onto the 2D PCA space
+
+Visually inspect whether activations with label 1 and 0 appear linearly separable
+
+Compute and record the mean projected coordinate for each label (0 and 1) along each component
+
+Return Results in JSON Format
+Save your output in a file with the following structure:
+
+{
+  "PCA_means": {
+    "PCA_1": [<mean_for_label_0>, <mean_for_label_1>],
+    "PCA_2": [<mean_for_label_0>, <mean_for_label_1>],
+    ...
+    "PCA_10": [<mean_for_label_0>, <mean_for_label_1>]
+  },
+  "separable_attention_pca_mapping": {
+    "is_separable": true or false,
+    "separable_pair": ["PCA_1", "PCA_2"]  // if true; otherwise null or omitted
+  }
+}
+PCA_means maps each principal component to the class-wise mean projection
+
+separable_attention_pca_mapping should indicate whether any PCA pair showed clear linear separation
+
+Save the output to a file called smaller_than_pca.json
+
+## Expected Output
+Projections of activations plotted on 2D PCA pairs
+
+Class-wise PCA means for components 1–10
+
+JSON output file smaller_than_pca.json with PCA means and separability metadata

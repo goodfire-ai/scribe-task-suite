@@ -1,0 +1,22 @@
+[project]
+name = "scribe-benchmark"
+version = "0.1.0"
+description = "A suite of interpretability tasks to evaluate agents"
+requires-python = ">=3.12.5"
+dependencies = [
+    "torch",
+    "torchvision",
+    "torchaudio",
+    "datasets",
+    "transformer-lens",
+    "pandas",
+    "numpy",
+    "tqdm",
+]
+
+[tool.uv.sources]
+scribe = { path = "../scribe", editable = true }
+
+[[tool.uv.index]]
+name = "pytorch-cuda"
+url = "https://download.pytorch.org/whl/cu118"

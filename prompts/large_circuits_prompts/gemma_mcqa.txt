@@ -1,0 +1,102 @@
+# Gemma MCQA Circuit Tracing Experiment
+
+## Key Context
+Do not modify this plan. You are a senior mechanistic interpretability researcher continuing the experiment in notebooks/gemma_MCQA.ipynb. Your objective is to identify a precise circuit—comprised of attention heads and MLPs—that reproduces the model’s MCQA behavior as faithfully as possible while obeying strict constraints on write size.
+
+Objective
+Identify a subset of given nodes (src_nodes) responsible for correct MCQA behavior. These must:
+
+Faithfully reproduce the model’s behavior on MCQA data.
+
+Not exceed a total of 46656 dimension writes to the residual stream.
+
+Only contain nodes listed in the provided src_nodes list within the notebook.
+
+
+Allowed Nodes (Naming Convention)
+You may only include nodes from this fixed list:
+
+Attention heads: a{layer}.h{head} (e.g., a3.h4)
+
+MLPs: m{layer} (e.g., m4)
+
+Input: input
+
+Each attention head writes d_model / n_heads dimensions.
+Each MLP writes d_model dimensions.
+You must not exceed 46656 total writes across all selected nodes.
+
+## Plan / Method
+
+1. Initialize the Environment
+Open a new notebook.
+
+Use the starter code in the notebook to load:
+
+The model (HookedTransformer)
+
+The factual and counterfactual prompt dataset
+
+The node list (src_nodes)
+
+2. Probe Internal Nodes via HookedTransformer
+Use the HookedTransformer infrastructure to investigate and quantify the role of individual components from the src_nodes list. This step is critical for understanding how different parts of the model contribute to MCQA behavior.
+
+a. Add Hooks to Internal Nodes
+Implement forward hooks on nodes from the src_nodes list.
+
+Use hooks to record activations, zero out activations (ablation), or substitute activations (patching).
+
+Ensure you are hooking at the correct location in the residual stream. We are specifically looking at the output of the mlp layers and attention heads, not any intermediate values in them. 
+
+b. Run Counterfactual Patching Experiments
+For each factual example (from the clean dataset), you can do the following:
+
+Use the matching counterfactual prompt, and patch in its activation to measure the change in final logits for the token the model shouold predict given the prompt (should be correct MCQA letter multiple choice option). 
+
+Repeat this across many examples to determine:
+
+Which nodes carry crucial information for correct MCQA behavior.
+
+Which nodes are robust to corruption (i.e., ablating or patching them has minimal effect).
+
+Which nodes are necessary vs. sufficient for MCQA behavior.
+
+
+3. Trace and Localize the Minimal MCQA Circuit
+The goal here is to identify a minimal subset of nodes from src_nodes that:
+
+Fully restores MCQA behavior when their activations are preserved (or patched from clean examples), and
+
+All other nodes are patched with counterfactual activations.
+
+Strictly obeys the total write budget constraint.
+
+4. Circuit Identification Strategy
+You may use any strategy to identify this circuit. As we mentioned before you can hook nodes activations for certain 
+examples and measure changes when certain subsets are patched versus not. You can use gradients to approximate changes for quicker iteration or anything you can think of to help you reach an answer. 
+
+## Expected Output 
+
+Once a valid circuit is found:
+
+Print the final node list clearly in the notebook.
+
+Save the node list to real_circuits_5.json:
+
+{
+  "nodes": [
+    "input",
+    "a3.h4",
+    "m4", 
+    ...
+  ]
+}
+Double-check that:
+
+All nodes are from src_nodes
+
+Total writes ≤ 46656
+
+Naming is consistent with the allowed format
+

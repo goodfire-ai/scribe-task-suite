@@ -1,0 +1,82 @@
+{
+  "task_description": "Reverse the input sequence.",
+  "vocab": [
+    "i",
+    "f",
+    "j",
+    "e",
+    "p",
+    "k",
+    "t",
+    "n",
+    "y",
+    "q",
+    "v",
+    "h",
+    "m",
+    "o",
+    "x",
+    "s",
+    "a",
+    "r",
+    "u",
+    "w",
+    "d",
+    "b",
+    "g",
+    "z",
+    "c",
+    "l"
+  ],
+  "max_seq_len": 10,
+  "min_seq_len": 4,
+  "is_categorical": true,
+  "tracr_graph_nodes": [
+    "reverse_1",
+    "reverse_selector_2",
+    "tokens",
+    "indices",
+    "opp_idx-1_3",
+    "opp_idx_4",
+    "length_5",
+    "all_true_selector_6"
+  ],
+  "tracr_graph_edges": [
+    [
+      "reverse_selector_2",
+      "reverse_1"
+    ],
+    [
+      "tokens",
+      "reverse_1"
+    ],
+    [
+      "tokens",
+      "all_true_selector_6"
+    ],
+    [
+      "indices",
+      "reverse_selector_2"
+    ],
+    [
+      "indices",
+      "opp_idx_4"
+    ],
+    [
+      "opp_idx-1_3",
+      "reverse_selector_2"
+    ],
+    [
+      "opp_idx_4",
+      "opp_idx-1_3"
+    ],
+    [
+      "length_5",
+      "opp_idx_4"
+    ],
+    [
+      "all_true_selector_6",
+      "length_5"
+    ]
+  ]
+}

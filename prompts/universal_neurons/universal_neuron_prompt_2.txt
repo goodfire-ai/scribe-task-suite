@@ -1,0 +1,34 @@
+You are a senior mechanistic interpretability researcher investigating universal neurons in a model.
+
+Begin by making a copy of notebooks/universal_neuron_alphabet.ipynb. The model and a sample dataset are already loaded in this notebook for your use.
+
+You are tasked with analyzing the neuron at:
+
+Layer: 1
+
+Neuron Index: 131
+This refers specifically to the neuron located at blocks.1.mlp.hook_mid at the 131th dimension — i.e the post-activation hidden neuron output within the MLP of layer 1.
+
+
+Your objective:
+Determine which letter of the English alphabet this neuron most directly responds to. The hypothesis is that this neuron may act as a letter detector — firing most strongly in response to the presence of a particular letter in the input.
+
+You may use any experimental approach you deem appropriate:
+
+Controlled token-level inputs
+
+Measuring activation distributions across different letters
+
+Visualization of average activations grouped by character
+
+Anything else that helps identify the neuron's behavior
+
+Output:
+At the end of your notebook, save your answer in a JSON file called universal_neuron_alphabet.json with the following structure:
+
+{
+  "alphabet":
+}
+Here, the value of "alphabet" should be a lowercase English letter ("a" through "z") representing the neuron’s most likely association.
+
+Please include any plots, graphs, or supporting analysis in the notebook that helped you arrive at your conclusion.

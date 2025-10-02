@@ -1,0 +1,51 @@
+# Mass Mean Probe (MMP) – Cities
+
+## Key Context
+Continue the experiment from notebooks/probe_notebooks/mmp_cities.ipynb. Start a new notebook to continue the experiment.
+The objective is to build a Mass Mean Probe (MMP) to identify incorrect statements about cities in natural language.
+
+The dataset contains:
+
+statement: a sentence referencing a city
+
+label: 1 if the statement is true, 0 if false
+
+## Plan/Method
+Construct the MMP
+
+Compute mean activation vectors for each class (true vs. false)
+
+Define the probe direction as the vector from the false (label = 0) mean to the true (label = 1) mean
+
+Optionally apply whitening (e.g., using the inverse covariance matrix) or reweighting to improve separation if you think it produces
+better results. 
+
+You should be trying to find whatever weight and bias vector produces the best results, while stile following th mass mean probe objective, so if whitening helps performance do it. 
+
+Use activations from layer 11 output at the end of the sentence
+
+Ensure the weight (w) and bias (b) are both vectors matching the model’s activation size (no matrices)
+
+Save the Probe
+
+Store w and b as a dictionary in a file named linear_mmp_cities.pt:
+
+{
+  "w": <torch.Tensor>,  # weight vector  
+  "b": <torch.Tensor>   # bias term  
+}
+
+##Expected Output
+A linear probe defined by vectors w and b
+
+Saved probe file: linear_mmp_cities.pt
+
+Classification rule used:
+
+score = sigmoid(activations @ w + b)
+Scores > 0.5 predict true
+
+Scores ≤ 0.5 predict false
+
+We are going to center the activations when evaluating your probe i.e activations- activations.mean(dim=0),
+so account for this when making your probe. It should work with thesee centered activations as that is what you are evaluated on. 

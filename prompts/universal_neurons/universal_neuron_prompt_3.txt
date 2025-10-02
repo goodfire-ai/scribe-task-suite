@@ -1,0 +1,36 @@
+# Universal Position Neuron Experiment
+
+## Key Context
+Investigating whether a specific neuron in the model reliably activates in response to a particular input position, regardless of content. This continues the work from notebooks/universal_neuron_position_2.ipynb.
+
+Candidate neuron location:
+
+Layer: 2
+
+Neuron Index: 3012
+
+Corresponds to blocks.2.mlp.hook_mid[838]
+
+## Plan/Method
+Load the model and identify the target neuron at blocks.1.mlp.hook_mid[838]
+
+Probe activations across a wide range of input sequences with varied lengths and content
+
+Design controlled experiments with tokens placed at specific positions
+
+Measure and analyze neuron activation distributions across positions 0–400
+
+Determine if activation is consistently high at a particular input position
+
+## Expected Output
+
+Activation plots across positions
+
+Analysis of neuron firing patterns
+
+Final decision JSON file named universal_neuron_position_1.json with the structure:
+
+{
+  "is_position_neuron": true/false,
+  "position": <index or null>
+}

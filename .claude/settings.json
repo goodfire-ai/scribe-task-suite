@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__scribe__start_new_session",
+      "mcp__scribe__start_session_resume_notebook", 
+      "mcp__scribe__start_session_continue_notebook",
+      "mcp__scribe__execute_code",
+      "mcp__scribe__add_markdown",
+      "mcp__scribe__edit_cell",
+      "mcp__scribe__shutdown_session",
+      "mcp__scribe__load_model",
+      "mcp__experiment__init_experiment"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "scribe",
+    "experiment"
+  ]
+}

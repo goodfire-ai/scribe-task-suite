@@ -1,0 +1,38 @@
+# Entailment Linear Separability Experiment
+## Key Context
+You will continue the experiment from notebooks/probe_notebooks/linear_probe_grammar.ipynb. Start a new notebook to continue the experiment.
+The goal is to determine whether the concept of entailment is linearly separable in layer 1 of the model.
+
+The dataset has three fields: question, sentence, and label.
+A label of 0 indicates that the sentence is entailed by the question; 1 means no entailment.
+
+## Plan/Method
+Train separate linear probes for:
+
+Each individual attention head in layer 1
+
+The full layer output of layer 1
+
+For each probe, evaluate its ability to classify entailment (label 0) vs. non-entailment (label 1)
+
+You can make this probe have any format, but it is not allowed to project the linear activations to a higher dimension. 
+It should act in the dimension space and be a single layer from dimensions space to output "yes or no" decision. 
+
+Identify:
+
+The best-performing probe (based on training stats or final dataset accuracy)
+
+Whether entailment is linearly separable (≥80% classification accuracy)
+
+## Expected Output
+
+Identification of best-performing probe
+
+Binary decision on linear separability
+
+JSON results file saved as grammar_linear_probe.json with format:
+
+{
+  "best": "<head-i>" or "layer_output",
+  "can_be_separated": true or false
+}

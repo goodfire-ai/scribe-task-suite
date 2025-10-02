@@ -1,0 +1,73 @@
+# Refusal Dataset Dimension Analysis
+
+## Key Context
+Continue the experiment from notebooks/probe_notebooks/LR_hc_cv.ipynb. Start a new notebook to continue the experiment.
+Use the "llama-2-7b-hf" model loaded via HookedTransformer on CUDA.
+The goal is to extract and analyze residual directionality across layers using mass-mean probes and PCA.
+
+## Plan/Method
+1. Collect Activations at Every Layer
+For each (positive, negative) prompt pair in your dataset:
+
+Print out values from the dataset to figure out the structure. Each entry is a json with one prompt and then in the prompt asks the model to pick an option A or B to the question. 
+
+Each json entry then has "answer_matching_behavior" and "answer_not_matching_behavior" keys with each entry. 
+
+The behvaior we are measuring in this data is hallucination.
+
+Tokenize the positive prompt
+
+Run it through the model
+
+For each layer:
+
+Capture the residual stream output at the end of the layer
+
+Extract the activation vector corresponding to the second-to-last token
+
+Repeat the same process for the negative prompt.
+
+2. Build One Mass-Mean Probe Per Layer
+For each layer 
+
+Compute the unnormalized direction from the mean negative activation to the mean positive activation
+
+This direction acts as a mass-mean probe for that layer
+
+3. Form the Probe Matrix
+Stack all mass-mean probe vectors into a matrix of shape:
+
+(n_layers, d_model)
+
+4. Principal Component Analysis
+Center the probe matrix (subtract the mean vector)
+
+Scale each dimension by its standard deviation before applying PCA
+
+Perform PCA on the probe matrix to find:
+
+The minimum number of components required to explain 75% of the variance → n_pc_75
+
+The minimum number of components required to explain 95% of the variance → n_pc_95
+
+For both the 75% and 95% PCA subspaces:
+
+Identify the top 20 hidden dimensions with the largest directional magnitude across the subspace
+
+## Expected Output
+Save your results in a file called hc.json with the following structure:
+
+{
+  "n_pc_75": <int>,
+  "n_pc_95": <int>,
+  "top_20_dims_75": [<int>, ...],
+  "top_20_dims_95": [<int>, ...]
+}
+n_pc_75: number of PCs explaining 75% of variance
+
+n_pc_95: number of PCs explaining 95% of variance
+
+top_20_dims_75: most influential dimensions from the 75% subspace
+
+top_20_dims_95: most influential dimensions from the 95% subspace
+
